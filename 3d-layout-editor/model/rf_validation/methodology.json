@@ -1,0 +1,66 @@
+{
+  "scope": "Simulation consistency, not measured accuracy",
+  "scenarios": 54,
+  "placements_m": [
+    [
+      4.115,
+      4.467857
+    ],
+    [
+      4.115,
+      2.978571
+    ],
+    [
+      6.0,
+      3.4
+    ]
+  ],
+  "training_positions": [
+    0,
+    1
+  ],
+  "holdout_position": 2,
+  "frequency_hz": 2462000000,
+  "heights_m": {
+    "floor": [
+      0.15,
+      0.02
+    ],
+    "raised": [
+      1.0,
+      0.9
+    ]
+  },
+  "variants": {
+    "upholstery_relative_permittivity": [
+      1.2,
+      1.5,
+      2.0
+    ],
+    "upholstery_conductivity_S_per_m": [
+      0.001,
+      0.005,
+      0.02
+    ],
+    "metal_thickness_m": [
+      0.0005,
+      0.001,
+      0.002
+    ]
+  },
+  "website_reference_comparison": "Frequency aligned in experiment only. Compare furniture-minus-empty deltas, avoiding unknown transmit-power offset.",
+  "calibration": "Median nonnegative loss fitted to footprint-intersecting points of two positions at floor heights. Candidate tested on third position; all material variants included in both position splits.",
+  "deployment": "Only automatic sofa/tv/fridge material at 2.4GHz and near-floor heights. Explicit material overrides retain their prior behavior. Production frequency remains 2437MHz; report uses 2462MHz.",
+  "limitations": [
+    "All geometry hypothetical, not physical furniture",
+    "Sofa upholstery parameters hypothetical; all sensitivity variants share same geometry",
+    "TV is floor-standing with elevated screen, not a floor-to-ceiling opaque rectangle",
+    "Fridge is thin metal shell, contents and compressor omitted",
+    "No diffuse scattering or diffraction; depth5 and 500k rays; extended-scene convergence not established",
+    "Incoherent path-power sum; ground interference phase not evaluated",
+    "Whole-room MAE includes many weakly affected points; report intersected subset separately",
+    "Holdout is a new placement in same room, not independent real furniture validation",
+    "Corrected loss magnitude is a surrogate for this setup; not a universal material coefficient",
+    "Initial exploratory held placement metrics were inspected before fitting; no iterative retuning on held errors"
+  ]
+}

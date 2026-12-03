@@ -1,0 +1,159 @@
+{
+  "coefficients_db": {
+    "sofa": 0.0207,
+    "tv": 0.0845,
+    "fridge": 5.3819
+  },
+  "metrics": {
+    "sofa": {
+      "floor_fit": {
+        "all": {
+          "n": 363,
+          "before_mae_db": 0.5479067967942923,
+          "candidate_mae_db": 0.35385337808572226
+        },
+        "intersected": {
+          "n": 81,
+          "before_mae_db": 1.5045243251470872,
+          "candidate_mae_db": 0.6348775227864584
+        }
+      },
+      "floor_holdout": {
+        "all": {
+          "n": 177,
+          "before_mae_db": 0.6207267243983382,
+          "candidate_mae_db": 0.4910820783194849
+        },
+        "intersected": {
+          "n": 48,
+          "before_mae_db": 1.1580340226491292,
+          "candidate_mae_db": 0.6799693902333578
+        }
+      },
+      "raised_fit": {
+        "all": {
+          "n": 363,
+          "before_mae_db": 0.5109723871404475,
+          "candidate_mae_db": 0.5109723871404475
+        },
+        "intersected": {
+          "n": 81,
+          "before_mae_db": 2.1371490761085794,
+          "candidate_mae_db": 2.1371490761085794
+        }
+      },
+      "raised_holdout": {
+        "all": {
+          "n": 177,
+          "before_mae_db": 0.5084871238234353,
+          "candidate_mae_db": 0.5084871238234353
+        },
+        "intersected": {
+          "n": 48,
+          "before_mae_db": 1.7841986179351808,
+          "candidate_mae_db": 1.7841986179351808
+        }
+      }
+    },
+    "tv": {
+      "floor_fit": {
+        "all": {
+          "n": 369,
+          "before_mae_db": 0.2924716198928957,
+          "candidate_mae_db": 0.16660181681315103
+        },
+        "intersected": {
+          "n": 39,
+          "before_mae_db": 1.854744352683043,
+          "candidate_mae_db": 0.6638223696977664
+        }
+      },
+      "floor_holdout": {
+        "all": {
+          "n": 183,
+          "before_mae_db": 0.3058316598694181,
+          "candidate_mae_db": 0.09725945894835425
+        },
+        "intersected": {
+          "n": 27,
+          "before_mae_db": 1.6282426396122687,
+          "candidate_mae_db": 0.2145866111472801
+        }
+      },
+      "raised_fit": {
+        "all": {
+          "n": 369,
+          "before_mae_db": 0.49770411462964725,
+          "candidate_mae_db": 0.49770411462964725
+        },
+        "intersected": {
+          "n": 39,
+          "before_mae_db": 2.885921810834836,
+          "candidate_mae_db": 2.885921810834836
+        }
+      },
+      "raised_holdout": {
+        "all": {
+          "n": 183,
+          "before_mae_db": 0.7216145291354487,
+          "candidate_mae_db": 0.7216145291354487
+        },
+        "intersected": {
+          "n": 27,
+          "before_mae_db": 3.852124136465567,
+          "candidate_mae_db": 3.852124136465567
+        }
+      }
+    },
+    "fridge": {
+      "floor_fit": {
+        "all": {
+          "n": 369,
+          "before_mae_db": 0.876430625191872,
+          "candidate_mae_db": 0.2921704754919864
+        },
+        "intersected": {
+          "n": 48,
+          "before_mae_db": 5.360488494237264,
+          "candidate_mae_db": 0.8689885934193929
+        }
+      },
+      "floor_holdout": {
+        "all": {
+          "n": 183,
+          "before_mae_db": 0.5971044529982603,
+          "candidate_mae_db": 0.3985806032608116
+        },
+        "intersected": {
+          "n": 21,
+          "before_mae_db": 3.4240711757114957,
+          "candidate_mae_db": 1.694077627999442
+        }
+      },
+      "raised_fit": {
+        "all": {
+          "n": 369,
+          "before_mae_db": 0.7935823269975864,
+          "candidate_mae_db": 0.7935823269975864
+        },
+        "intersected": {
+          "n": 48,
+          "before_mae_db": 4.354359706242879,
+          "candidate_mae_db": 4.354359706242879
+        }
+      },
+      "raised_holdout": {
+        "all": {
+          "n": 183,
+          "before_mae_db": 0.593475842085041,
+          "candidate_mae_db": 0.593475842085041
+        },
+        "intersected": {
+          "n": 21,
+          "before_mae_db": 3.489715031215123,
+          "candidate_mae_db": 3.489715031215123
+        }
+      }
+    }
+  }
+}

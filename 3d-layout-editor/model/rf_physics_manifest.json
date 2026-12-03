@@ -1,0 +1,27 @@
+{
+  "model_version": "rf-physics-2026.12.03-v2",
+  "model_type": "physical_rssi",
+  "default_tx_height_m": 0.15,
+  "rx_height_m": 0.02,
+  "rotated_components": true,
+  "floor_losses_db": {
+    "sofa": 0.0207,
+    "tv": 0.0845,
+    "fridge": 5.3819
+  },
+  "neural_weights_retrained": false,
+  "validation": "Simulation consistency with estimated geometry; real furniture validation pending.",
+  "base_commit": "5c1d9aa3f8c524a9a3e199cd9a8c784a787eb03e",
+  "weight_hashes": {
+    "empty_model.pt": {
+      "git_blob": "7f464ecbf47a71e87587232384412166ac5bb7ba",
+      "sha256": "466eb26b097e05bde6871420242b4b72dfd4f98ec0684356ed197e88a86cb649"
+    },
+    "furniture_model.pt": {
+      "git_blob": "78045ba0ca606e40b231b75e3a534a4adc57a171",
+      "sha256": "c80c1cdb35ee06ed807a0a5ccd5647563a688c1fd3b5973ddb57251139dc1c75"
+    }
+  },
+  "model_file": "3d-layout-editor/rf_model.py",
+  "model_sha256": "345ace34ecab33a8d94796cb62ca143c74cb442677464f155477f53b1cfbc099"
+}

@@ -237,7 +237,7 @@ class Layout:
     furniture: list[Furniture] = field(default_factory=list)
     manual_blocked: set[Cell] = field(default_factory=set)
     clearance_m: float = DEFAULT_CLEARANCE_M
-    ap_height_m: float = 1.0  # 路由器天线高度（米）
+    ap_height_m: float = 0.15  # 路由器天线高度（米）
 
     # ---- 查询 ----
     def furniture_cells(self) -> set[Cell]:
@@ -391,7 +391,7 @@ class Layout:
             ap=_cell(data.get("ap"), (min(2, spec.rows), min(2, spec.columns))),
             start=_cell(data.get("start"), (1, 1)),
             clearance_m=float(data.get("clearance_m", DEFAULT_CLEARANCE_M)),
-            ap_height_m=float(data.get("ap_height_m", 1.0)),
+            ap_height_m=float(data.get("ap_height_m", 0.15)),
         )
         for raw in data.get("furniture") or []:
             if not isinstance(raw, dict):

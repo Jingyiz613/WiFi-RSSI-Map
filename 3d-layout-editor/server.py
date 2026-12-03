@@ -48,36 +48,15 @@ WEB = BUNDLE / "web"
 DATA = ROOT / "data"
 MODEL_DIR = BUNDLE / "model"
 sys.path.insert(0, str(CORE))
+sys.path.insert(0, str(BUNDLE))
+
+import rf_model  # noqa: E402
 
 from layout import Layout  # noqa: E402
 from route_planner import PlanError, make_serpentine_plan  # noqa: E402
 
 # 家具名 -> (几何类型, 默认高度 m)。布局文件里没有高度字段，这里按名称给合理默认值。
-KIND_TABLE = (
-    (("砖墙240", "砖墙 240", "brick_240"), "brick_240", 2.2),
-    (("砖墙120", "砖墙 120", "brick_120"), "brick_120", 2.2),
-    (("木门", "wood door", "wood_door"), "wood_door", 2.1),
-    (("玻璃窗", "window", "glass_window"), "glass_window", 1.2),
-    (("混凝土", "concrete"), "concrete", 2.2),
-    (("金属板", "metal panel", "metal_panel"), "metal_panel", 2.0),
-    (("床头柜", "nightstand"), "nightstand", 0.55),
-    (("边几", "side_table", "side table"), "side_table", 0.55),
-    (("沙发", "sofa", "couch"), "sofa", 0.86),
-    (("茶几", "coffee"), "coffee_table", 0.45),
-    (("餐桌", "dining", "饭桌"), "table", 0.75),
-    (("电视柜", "tv stand", "tv_stand"), "tv_stand", 0.5),
-    (("电视", "tv", "屏幕", "screen"), "tv", 0.62),
-    (("床", "bed"), "bed", 0.56),
-    (("椅", "chair", "凳", "stool"), "chair", 0.95),
-    (("桌", "desk", "table"), "desk", 0.75),
-    (("衣柜", "wardrobe", "柜", "cabinet", "书架", "shelf", "置物架", "架子", "储物"), "cabinet", 1.85),
-    (("冰箱", "fridge"), "fridge", 1.82),
-    (("洗衣机", "washer"), "washer", 0.92),
-    (("空调", "aircon"), "aircon", 1.9),
-    (("绿植", "plant", "花"), "plant", 1.05),
-    (("地毯", "rug", "carpet"), "rug", 0.02),
-    (("箱", "box", "柜子"), "box", 0.7),
-)
+KIND_TABLE = rf_model.KIND_TABLE
 
 
 def classify(name: str) -> tuple[str, float]:
@@ -248,7 +227,7 @@ def ai_to_layout(parsed: dict) -> dict:
         "clearance_m": 0.1,
         "ap": "P48",
         "start": "P11",
-        "ap_height_m": 1.0,
+        "ap_height_m": rf_model.AP_HEIGHT_M,
         "furniture": furniture,
         "manual_blocked": [],
     }
@@ -414,205 +393,33 @@ def overlap_problems(layout: Layout) -> list[str]:
 # 参数来自资料包的华为典型障碍衰减与 ITU 材料先验，只用于展示相对变化，
 # 不是本房间的实测标定值。
 
-BANDS = {
-    "2.4g": {"label": "2.4 GHz", "freq_mhz": 2437.0},
-    "5g": {"label": "5 GHz", "freq_mhz": 5180.0},
-}
-DEFAULT_BAND = "2.4g"
+BANDS = rf_model.BANDS
+DEFAULT_BAND = rf_model.DEFAULT_BAND
 
 # 典型障碍物衰减（dB），来自团队资料表；只用于展示相对变化，不是本房间实测标定。
-MATERIALS = {
-    "synthetic": {"label": "合成材料", "thickness_mm": 20, "loss": {"2.4g": 2.0, "5g": 3.0}},
-    "asbestos": {"label": "石棉", "thickness_mm": 8, "loss": {"2.4g": 3.0, "5g": 4.0}},
-    "wood_door": {"label": "木门", "thickness_mm": 40, "loss": {"2.4g": 3.0, "5g": 4.0}},
-    "glass_window": {"label": "玻璃窗", "thickness_mm": 50, "loss": {"2.4g": 4.0, "5g": 7.0}},
-    "tinted_glass": {"label": "有色厚玻璃", "thickness_mm": 80, "loss": {"2.4g": 8.0, "5g": 10.0}},
-    "brick_120": {"label": "砖墙 120mm", "thickness_mm": 120, "loss": {"2.4g": 10.0, "5g": 20.0}},
-    "brick_240": {"label": "砖墙 240mm", "thickness_mm": 240, "loss": {"2.4g": 15.0, "5g": 25.0}},
-    "bulletproof_glass": {"label": "防弹玻璃", "thickness_mm": 120, "loss": {"2.4g": 25.0, "5g": 35.0}},
-    "concrete": {"label": "混凝土", "thickness_mm": 240, "loss": {"2.4g": 25.0, "5g": 30.0}},
-    "metal": {"label": "金属", "thickness_mm": 80, "loss": {"2.4g": 30.0, "5g": 35.0}},
-    # 家具材质（拍照识别 / 手动指定）
-    "wood": {"label": "木材", "thickness_mm": 20, "loss": {"2.4g": 4.0, "5g": 6.0}},
-    "fabric": {"label": "布艺软包", "thickness_mm": 20, "loss": {"2.4g": 1.0, "5g": 2.0}},
-    "leather": {"label": "皮革", "thickness_mm": 20, "loss": {"2.4g": 2.0, "5g": 3.0}},
-    "glass": {"label": "玻璃", "thickness_mm": 10, "loss": {"2.4g": 4.0, "5g": 7.0}},
-    "plastic": {"label": "塑料", "thickness_mm": 15, "loss": {"2.4g": 1.0, "5g": 2.0}},
-    "stone": {"label": "石材", "thickness_mm": 30, "loss": {"2.4g": 10.0, "5g": 15.0}},
-}
+MATERIALS = rf_model.MATERIALS
 
-KIND_MATERIAL = {
-    "sofa": "fabric",
-    "bed": "fabric",
-    "cabinet": "wood",
-    "nightstand": "wood",
-    "side_table": "wood",
-    "desk": "wood",
-    "table": "wood",
-    "chair": "wood",
-    "coffee_table": "wood",
-    "tv": "glass",
-    "tv_stand": "wood",
-    "fridge": "metal",
-    "washer": "metal",
-    "plant": "plastic",
-    "rug": "fabric",
-    "aircon": "plastic",
-    "box": "plastic",
-    "brick_120": "brick_120",
-    "brick_240": "brick_240",
-    "wood_door": "wood_door",
-    "glass_window": "glass_window",
-    "concrete": "concrete",
-    "metal_panel": "metal",
-}
+KIND_MATERIAL = rf_model.KIND_MATERIAL
 
 # 家电是薄壳金属/玻璃，不能按 80mm 实心金属算
-MATERIAL_SCALE = {"fridge": 0.35, "washer": 0.3, "tv": 0.5, "aircon": 0.3}
+MATERIAL_SCALE = rf_model.MATERIAL_SCALE
 
-TX_EIRP_DBM = 22.0
-CLUTTER_DB = 6.0
-AP_HEIGHT_M = 1.0
-RX_HEIGHT_M = 0.9
-QUALITY_THRESHOLDS = (-40.0, -35.0, -30.0, -25.0)
-QUALITY_LABELS = ("弱", "偏弱", "中", "好", "强")
-
-
-def _segment_hits_rect(x1, y1, x2, y2, xmin, ymin, xmax, ymax) -> bool:
-    """Liang-Barsky：线段是否与轴对齐矩形相交。"""
-    dx = x2 - x1
-    dy = y2 - y1
-    p = (-dx, dx, -dy, dy)
-    q = (x1 - xmin, xmax - x1, y1 - ymin, ymax - y1)
-    u1, u2 = 0.0, 1.0
-    for pi, qi in zip(p, q):
-        if abs(pi) < 1e-12:
-            if qi < 0:
-                return False
-        else:
-            r = qi / pi
-            if pi < 0:
-                if r > u2:
-                    return False
-                u1 = max(u1, r)
-            else:
-                if r < u1:
-                    return False
-                u2 = min(u2, r)
-    return u1 <= u2
+TX_EIRP_DBM = rf_model.TX_EIRP_DBM
+CLUTTER_DB = rf_model.CLUTTER_DB
+AP_HEIGHT_M = rf_model.AP_HEIGHT_M
+RX_HEIGHT_M = rf_model.RX_HEIGHT_M
+QUALITY_THRESHOLDS = rf_model.QUALITY_THRESHOLDS
+QUALITY_LABELS = rf_model.QUALITY_LABELS
 
 
-def _segment_hits_furniture(ax, ay, bx, by, item) -> bool:
-    """线段（AP 到测点）是否穿过旋转矩形的家具：变换到局部坐标后判相交。"""
-    a = -math.radians(item.angle)
-    ca, sa = math.cos(a), math.sin(a)
-    dx, dy = ax - item.cx, ay - item.cy
-    ax_l = dx * ca - dy * sa
-    ay_l = dx * sa + dy * ca
-    dx, dy = bx - item.cx, by - item.cy
-    bx_l = dx * ca - dy * sa
-    by_l = dx * sa + dy * ca
-    return _segment_hits_rect(
-        ax_l, ay_l, bx_l, by_l, -item.w / 2, -item.d / 2, item.w / 2, item.d / 2
-    )
 
 
-def _material_loss(item, kind: str, band: str, height_m: float) -> tuple[float, str]:
-    """穿透损耗：用户指定材质优先，否则按家具类型推断。
 
-    自动推断时家电按薄壳折减；手动选材质则按材料表原值计算。
-    """
-    override = item.material if item.material in MATERIALS else ""
-    if override:
-        material = override
-        scale = 1.0
-    else:
-        material = KIND_MATERIAL.get(kind, "synthetic")
-        scale = MATERIAL_SCALE.get(kind, 1.0)
-    base = MATERIALS[material]["loss"][band] * scale
-    height = max(float(height_m or 0.0), 0.0)
-    if height <= 0.3:
-        return 0.0, material
-    factor = 1.0 if height >= 1.0 else (height - 0.3) / 0.7
-    return base * max(0.0, min(1.0, factor)), material
+
 
 
 def simulate_layout(layout: Layout, band: str = DEFAULT_BAND) -> dict:
-    if band not in BANDS:
-        band = DEFAULT_BAND
-    frequency_mhz = BANDS[band]["freq_mhz"]
-    spec = layout.spec
-    ap_x, ap_y = spec.center(layout.ap)
-    ap_h = max(0.1, float(getattr(layout, "ap_height_m", None) or AP_HEIGHT_M))
-    points = []
-
-    for cell in spec.all_cells():
-        cx, cy = spec.center(cell)
-        dx = cx - ap_x
-        dy = cy - ap_y
-        distance = max(0.8, (dx * dx + dy * dy + (ap_h - RX_HEIGHT_M) ** 2) ** 0.5)
-        fspl = 20.0 * math.log10(distance) + 20.0 * math.log10(frequency_mhz) - 27.55
-
-        penetration = 0.0
-        hit_materials = []
-        for item in layout.furniture:
-            kind, height = classify(item.name)
-            loss, material = _material_loss(item, kind, band, height)
-            if loss <= 0:
-                continue
-            if _segment_hits_furniture(ap_x, ap_y, cx, cy, item):
-                penetration += loss
-                hit_materials.append(
-                    {"label": MATERIALS[material]["label"], "db": round(loss, 1)}
-                )
-        penetration = min(penetration, 40.0)
-
-        rssi = TX_EIRP_DBM - fspl - penetration - CLUTTER_DB
-        quality = 0
-        for threshold in QUALITY_THRESHOLDS:
-            if rssi >= threshold:
-                quality += 1
-
-        points.append(
-            {
-                "row": cell[0],
-                "column": cell[1],
-                "label": spec.label(cell),
-                "x_m": round(cx, 4),
-                "y_m": round(cy, 4),
-                "distance_m": round(distance, 3),
-                "penetration_db": round(penetration, 2),
-                "materials": hit_materials,
-                "rssi_dbm": round(rssi, 2),
-                "quality": quality,
-                "quality_label": QUALITY_LABELS[quality],
-            }
-        )
-
-    values = [p["rssi_dbm"] for p in points]
-    counts = [sum(1 for p in points if p["quality"] == q) for q in range(5)]
-    return {
-        "points": points,
-        "stats": {
-            "min_dbm": round(min(values), 2),
-            "max_dbm": round(max(values), 2),
-            "mean_dbm": round(sum(values) / len(values), 2),
-            "strong_cells": counts[3] + counts[4],
-            "quality_counts": counts,
-        },
-        "params": {
-            "band": band,
-            "frequency_mhz": frequency_mhz,
-            "tx_eirp_dbm": TX_EIRP_DBM,
-            "clutter_db": CLUTTER_DB,
-            "ap_height_m": round(ap_h, 2),
-            "rx_height_m": RX_HEIGHT_M,
-            "thresholds_dbm": list(QUALITY_THRESHOLDS),
-            "quality_labels": list(QUALITY_LABELS),
-            "materials": MATERIALS,
-            "note": "简化物理模型，穿透衰减按材料表与频段取值；用于展示相对变化，非实测标定。",
-        },
-    }
+    return rf_model.simulate_layout(layout, band)
 
 
 def best_ap_position(layout: Layout, band: str = DEFAULT_BAND) -> dict:
@@ -944,6 +751,10 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
+        if parsed.path == "/api/model":
+            self._json(rf_model.get_model_info())
+            return
+
         if parsed.path == "/api/materials":
             self._json({"bands": BANDS, "materials": MATERIALS, "kind_material": KIND_MATERIAL})
             return

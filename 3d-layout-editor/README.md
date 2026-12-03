@@ -123,3 +123,8 @@ three.js 使用 MIT 许可证，见 `web/vendor/LICENSE-three.txt`。
 
 - [three.js](https://threejs.org/) — MIT License
 - 原始 miniAuto Wi-Fi 采集系统
+
+
+## 物理模型版本
+
+当前模型为 rf-physics-2026.12.03-v2，详细参数、启动方法及验证范围见 [物理模型更新](docs/RF_MODEL_RELEASE.md)。运行后访问 /api/model 可核对版本。

@@ -587,11 +587,11 @@ async function setApHeight(height) {
   if (history.length > 50) history.shift();
   updateApHeightButtons(height);
   await reanalyze();
-  toast(`路由器高度：${height.toFixed(1)} m`);
+  toast(`路由器高度：${height.toFixed(2)} m`);
 }
 
 function updateApHeightButtons(height) {
-  const map = { 0.5: 'btnApFloor', 1.0: 'btnApDesk', 1.8: 'btnApWall' };
+  const map = { 0.15: 'btnApFloor', 1.0: 'btnApDesk', 1.8: 'btnApWall' };
   Object.entries(map).forEach(([h, id]) => {
     const btn = $(id);
     if (btn) btn.classList.toggle('active', Number(h) === height);
@@ -945,7 +945,7 @@ function bindUi() {
   $('itemCardAngle')?.addEventListener('change', () => setSelectedAngle($('itemCardAngle').value));
   $('itemCardW')?.addEventListener('change', () => applyFurnitureSize(Number($('itemCardW').value), Number($('itemCardD').value)));
   $('itemCardD')?.addEventListener('change', () => applyFurnitureSize(Number($('itemCardW').value), Number($('itemCardD').value)));
-  $('btnApFloor')?.addEventListener('click', () => setApHeight(0.5));
+  $('btnApFloor')?.addEventListener('click', () => setApHeight(0.15));
   $('btnApDesk')?.addEventListener('click', () => setApHeight(1.0));
   $('btnApWall')?.addEventListener('click', () => setApHeight(1.8));
   $('btnPresent').addEventListener('click', () => togglePresent());
