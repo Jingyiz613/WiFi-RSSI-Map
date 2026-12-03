@@ -644,7 +644,7 @@ export class SceneRoot {
       const row = clamp(Math.round(roomZ / this.room.cd - 0.5) + 1, 1, this.room.rows);
       const cx = (col - 0.5) * this.room.cw;
       const cz = (row - 0.5) * this.room.cd;
-      const baseY = Math.max(0, (this.data.ap.height_m || 1.0) - 0.5);
+      const baseY = Math.max(0, (this.data.ap.height_m || 0.15) - 0.5);
       if (this.apRoot) this.apRoot.position.set(cx - this.room.w / 2, baseY, cz - this.room.d / 2);
       this.data.ap = { ...this.data.ap, label: `P${row}${col}`, row, column: col, x_m: cx, y_m: cz };
       if (this.apTag) this.apTag.pos.set(cx - this.room.w / 2, baseY + 1.2, cz - this.room.d / 2);
@@ -1255,7 +1255,7 @@ export class SceneRoot {
       clearance_m: this.data.clearance_m ?? 0.1,
       ap: this.data.ap.label,
       start: this.data.start.label,
-      ap_height_m: this.data.ap?.height_m ?? 1.0,
+      ap_height_m: this.data.ap?.height_m ?? 0.15,
       furniture: this.data.furniture.map((item) => ({
         name: item.name,
         material: item.material || '',
@@ -1507,7 +1507,7 @@ export class SceneRoot {
   _buildAp(ap) {
     const x = ap.x_m - this.room.w / 2;
     const z = ap.y_m - this.room.d / 2;
-    const baseY = Math.max(0, (ap.height_m || 1.0) - 0.5);
+    const baseY = Math.max(0, (ap.height_m || 0.15) - 0.5);
     const root = new THREE.Group();
     root.position.set(x, baseY, z);
     root.userData.ap = true;
@@ -1726,7 +1726,7 @@ export class SceneRoot {
       '',
       new THREE.Vector3(
         this.data.ap.x_m - this.room.w / 2,
-        Math.max(0, (this.data.ap.height_m || 1.0) - 0.5) + 1.2,
+        Math.max(0, (this.data.ap.height_m || 0.15) - 0.5) + 1.2,
         this.data.ap.y_m - this.room.d / 2
       ),
       'tag-ap'
